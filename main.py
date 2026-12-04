@@ -23,6 +23,7 @@ def main() -> None:
     # Gate: one clean sentence on one line.
     assert "\n" not in text and "\r" not in text, "entry must be a single line"
     assert text.count(".") == 1 and text.endswith("."), "entry must be one sentence"
+    assert "!" not in text and "?" not in text, "entry must be one sentence, no extra terminators"
     assert text == text.strip(), "entry must not have leading/trailing space"
     # It must read as a joke about office life, not a slogan.
     assert "manager" in text and "monitor" in text, "entry must be about office life"
